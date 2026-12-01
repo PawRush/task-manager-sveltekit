@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
-import type { Task } from '#lib';
-import { deleteSession } from '#lib/server/auth.ts';
+import type { Task } from '$lib';
+import { deleteSession } from '$lib/server/auth';
 import type { Actions, PageServerLoad } from './$types';
 
 type Fetch = typeof fetch;

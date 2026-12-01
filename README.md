@@ -2,7 +2,7 @@
 
 A small task manager: sign up with an email and password, then create, complete and delete your own tasks.
 
-- [SvelteKit 3](https://svelte.dev/docs/kit) with Svelte 5, server-rendered.
+- [SvelteKit 2](https://svelte.dev/docs/kit) with Svelte 5, server-rendered.
 - Pages (`/`, `/sign-in`, `/sign-up`) use `+page.server.ts` loads and form actions, progressively enhanced with `use:enhance`.
 - A JSON API under `/api/tasks` (`GET`, `POST`, `PATCH /:id`, `DELETE /:id`) plus `GET /api/health`. The tasks page reads and writes through this API with SvelteKit's `fetch`, which forwards the session cookie.
 - Hand-written sessions: passwords are hashed with scrypt, the session token lives in an HTTP-only cookie and only its SHA-256 is stored. `src/hooks.server.ts` resolves the cookie to `locals.user`.
@@ -10,7 +10,7 @@ A small task manager: sign up with an email and password, then create, complete 
 
 ## Run locally
 
-Requires Node.js 22.17 or later. No account, service or secret is needed.
+Requires Node.js 22 or later. No account, service or secret is needed.
 
 ```sh
 cp .env.example .env    # DATABASE_URL=file:local.db
@@ -32,7 +32,7 @@ After changing `src/lib/server/db/schema.ts`, run `npm run db:generate` and comm
 
 ## Deployment
 
-The app is set up for [Vercel](https://vercel.com/docs/frameworks/full-stack/sveltekit) through `@sveltejs/adapter-vercel` in `vite.config.ts`. Vercel detects SvelteKit, so no `vercel.json` is needed.
+The app is set up for [Vercel](https://vercel.com/docs/frameworks/full-stack/sveltekit) through `@sveltejs/adapter-vercel` in `svelte.config.js`. Vercel detects SvelteKit, so no `vercel.json` is needed.
 
 1. Create a Turso database and apply the migrations to it:
    `DATABASE_URL=libsql://... DATABASE_AUTH_TOKEN=... npm run db:migrate`

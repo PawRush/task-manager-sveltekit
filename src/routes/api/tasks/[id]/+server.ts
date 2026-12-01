@@ -1,7 +1,7 @@
-import { error } from '@sveltejs/kit';
+import { error, json } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
-import { db } from '#lib/server/db/index.ts';
-import { task } from '#lib/server/db/schema.ts';
+import { db } from '$lib/server/db';
+import { task } from '$lib/server/db/schema';
 import type { RequestHandler } from './$types';
 
 export const PATCH: RequestHandler = async ({ locals, params, request }) => {
@@ -17,7 +17,7 @@ export const PATCH: RequestHandler = async ({ locals, params, request }) => {
 		.returning({ id: task.id, title: task.title, completed: task.completed, createdAt: task.createdAt });
 	if (!updated) error(404, 'Task not found');
 
-	return Response.json(updated);
+	return json(updated);
 };
 
 export const DELETE: RequestHandler = async ({ locals, params }) => {

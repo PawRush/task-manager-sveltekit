@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { createSession, hashPassword, parseCredentials } from '#lib/server/auth.ts';
-import { db } from '#lib/server/db/index.ts';
-import { user } from '#lib/server/db/schema.ts';
+import { createSession, hashPassword, parseCredentials } from '$lib/server/auth';
+import { db } from '$lib/server/db';
+import { user } from '$lib/server/db/schema';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {
